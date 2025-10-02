@@ -1,0 +1,455 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+RESPONSIVE CSS FRAMEWORK FOR IxD STUDENTS
+Framework File - DO NOT EDIT
+Link to this file but make all customizations in your custom.css file
+
+ * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+/* ==========================================================================
+  CSS RESET
+  Based on Eric Meyer's Reset CSS  
+  source: http://meyerweb.com/eric/tools/css/reset/ 
+  v2.0 | 20110126
+  License: none (public domain)
+========================================================================== */
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   FONT LOADING
+   ========================================================================== */
+
+@font-face {
+  font-family: 'PPPangramSans';
+  src: url('fonts/PPPangramSans-Bold.woff2') format('woff2'),
+       url('fonts/PPPangramSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PPPangramSans';
+  src: url('fonts/PPPangramSans-Medium.woff2') format('woff2'),
+       url('fonts/PPPangramSans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PPPangramSans';
+  src: url('fonts/PPPangramSans-Semibold.woff2') format('woff2'),
+       url('fonts/PPPangramSans-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+}
+
+
+/* ==========================================================================
+   CSS Variables
+   ========================================================================== */
+
+ 
+ :root {
+
+  /* Color variables */
+  --primary-100: #3A4E6A;
+  --primary-80: #486284;
+  --primary-50: #9CB0C9;
+  --primary-25: #CED7E4;
+  --grey: #EBEFF4;
+  --white: #fff;
+
+
+  /* Spacing variables */
+  --spacing4x1: 0.25rem;
+  --spacing8x1: 0.5rem;
+  --spacing8x2: 1rem;
+  --spacing8x3: 1.5rem;
+  --spacing8x5: 2.5rem;
+  --spacing8x8: 4rem;
+  --spacing8x12: 6rem;
+  --spacing8x18: 9rem;
+  --spacing8x40: 20rem;
+
+  --max-mobile-width: 400px;
+  --max-tablet-width: 800px;
+  --max-desktop-width: 1440px;
+
+  --round-image-corner: 0.5rem;
+}
+
+
+
+/* ==========================================================================
+   CSS RESET & BASE STYLES
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PPPangramSans", sans-serif;
+  font-weight: 500;
+  overflow: visible;
+  line-height: 1.5;
+  color: var(--primary-80)
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   RESPONSIVE GRID SYSTEM
+   ========================================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-gap: var(--spacing8x3);
+}
+
+/* Default - all columns span full width on small devices */
+[class*="col"] {
+  grid-column-end: span 12;
+}fr
+
+/* Mobile breakpoint - below 800px */
+@media only screen and (max-width: 799px) {
+  .mobi0 { display: none; }
+  .mobi1 { grid-column-end: span 12; }
+  .mobi2 { grid-column-end: span 6; }
+  .mobi3 { grid-column-end: span 4; }
+  .mobi4 { grid-column-end: span 3; }
+  .mobi6 { grid-column-end: span 2; }
+  .mobi12 { grid-column-end: span 1; }
+}
+
+/* Tablet breakpoint - 800px to 1279px */
+@media only screen and (min-width: 800px) and (max-width: 1279px) {
+  .tab0 { display: none; }
+  .tab1 { grid-column-end: span 12; }
+  .tab2 { grid-column-end: span 6; }
+  .tab3 { grid-column-end: span 4; }
+  .tab4 { grid-column-end: span 3; }
+  .tab6 { grid-column-end: span 2; }
+  .tab8 { grid-column-end: span 8; }
+  .tab12 { grid-column-end: span 1; }
+}
+
+/* Desktop breakpoint - 1280px and above */
+@media only screen and (min-width: 1280px) {
+  .desk0 { display: none; }
+  .desk1 { grid-column-end: span 12; }
+  .desk2 { grid-column-end: span 6; }
+  .desk3 { grid-column-end: span 4; }
+  .desk4 { grid-column-end: span 3; }
+  .desk6 { grid-column-end: span 2; }
+  .desk8 { grid-column-end: span 8; }
+  .desk12 { grid-column-end: span 1; }
+}
+
+
+/* ==========================================================================
+   LAYOUT UTILITIES
+   ========================================================================== */
+
+/* Text alignment */
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.centre-text { text-align: center; } /* Keep existing class for compatibility */
+
+@media only screen and (max-width: 799px) {
+  .mobi-hCent { text-align: center; }
+}
+
+
+/* ==========================================================================
+   COMPONENT UTILITIES
+   ========================================================================== */
+
+/* Icon with text layout */
+.icon-with-text {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-gap: 20px;
+}
+
+/* Image utilities */
+.img-responsive {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.img-cover {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.img-contain {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  object-position: center;
+}
+
+
+/* ==========================================================================
+   MOBILE NAVIGATION SYSTEM
+   ========================================================================== */
+
+
+header {
+  margin: var(--spacing8x2) var(--spacing8x3);
+  align-items: center;
+}
+
+.featured {
+  margin-top: var(--spacing8x12);
+}
+
+section {
+  margin: var(--spacing8x8) var(--spacing8x3);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   MOBILE NAVIGATION SYSTEM
+   ========================================================================== */
+
+/* Hide the checkbox but keep it functional */
+#mobile-nav-toggle {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Hamburger menu styling */
+.hamburger-menu {
+  display: none;
+  cursor: pointer;
+  position: fixed;
+  top: var(--spacing8x3)  ;
+  right: var(--spacing8x3);
+  z-index: 1001;
+  width: 32px;
+  height: var(--spacing8x3);
+}
+
+.hamburger-menu span {
+  display: block;
+  position: absolute;
+  height: var(--spacing4x1);
+  width: 100%;
+  background-color: var(--primary-100);
+  border-radius: var(spacing4x1);
+  transition: all 0.3s ease-in-out;
+}
+
+.hamburger-menu span:nth-child(1) { top: 0; }
+.hamburger-menu span:nth-child(2) { top: 10px; }
+.hamburger-menu span:nth-child(3) { top: 20px; }
+
+/* Mobile navigation overlay */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-100);
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  display: grid;
+  grid-template-columns: 1fr;
+   padding-top: var(--spacing8x12);
+}
+
+.mobile-nav nav {
+  margin: 0 20px;
+}
+
+.mobile-nav nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 25px;
+  display: block;
+  border-bottom: 1.5px solid #ebeff4;
+  padding: 20px 0;
+}
+
+/* Show mobile nav when checkbox is checked */
+#mobile-nav-toggle:checked ~ .mobile-nav {
+  transform: translateX(0);
+}
+
+/* Transform hamburger to X when menu is open */
+#mobile-nav-toggle:checked ~ .hamburger-menu span:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+  background-color: white;
+}
+
+#mobile-nav-toggle:checked ~ .hamburger-menu span:nth-child(2) {
+  opacity: 0;
+}
+
+#mobile-nav-toggle:checked ~ .hamburger-menu span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+  background-color: white;
+}
+
+/* Prevent background scrolling when menu is open */
+#mobile-nav-toggle:checked ~ #content-wrapper {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Show hamburger menu on mobile only */
+@media only screen and (max-width: 799px) {
+  .hamburger-menu {
+    display: block;
+  }
+  
+  #mobi {
+    display: none;
+  }
+}
+
